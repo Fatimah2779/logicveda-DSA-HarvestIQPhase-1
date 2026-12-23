@@ -1,0 +1,11 @@
+duckdb
+pandas
+pyarrow
+pandera
+streamlit
+scikit-learn
+lightgbm
+mlflow
+fastapi
+uvicorn
+prefect
