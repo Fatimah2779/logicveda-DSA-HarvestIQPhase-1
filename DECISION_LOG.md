@@ -2,18 +2,18 @@
 **Client:** Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 **Last Updated:** 25 December 2026
 
-## Confirmed Decisions (Agreed with Shwetha Hegde — 24 Dec 2026)
-| ID | Topic | Decision | Status |
+## 1. Confirmed Scope & Decisions (Shwetha Hegde — 24–25 Dec 2026)
+| ID | Topic | Confirmed Decision | Status |
 | :--- | :--- | :--- | :--- |
-| D-01 | Saraku & Gorabalu comparison | Include both types. Compare only where APMC has at least **10 days** of prices in the month; otherwise mark `"no market data"`. | Confirmed |
-| D-02 | Chali classification | Treat **Chali** as **Rashi**. | Confirmed |
-| D-03 | Advance-only rows (no supply) | Set aside with reason `"advance only"`. | Confirmed |
-| D-04 | Data scope | Use **only** the 12 monthly ledger files provided and public APMC prices (Agmarknet / CEDA). Nothing beyond this. | Confirmed |
+| D-01 | Data sources & scope | Use **only** the 12 monthly ledger files provided and public APMC prices for Shivamogga and Sagar (CEDA / Agmarknet). Nothing beyond these. | Confirmed |
+| D-02 | Saraku & Gorabalu | Include both types. Compare **only** where APMC has at least **10 days** of prices in the month; otherwise mark `"no market data"`. | Confirmed |
+| D-03 | Chali classification | Treat **Chali** as **Rashi**. | Confirmed |
+| D-04 | Advance-only rows | Set aside any advance with no supply transaction, with reason `"advance only"`. | Confirmed |
 
-## Open Points (Separate Tracking List — Pending Client Decision)
-| ID | Open Point | Temporary Handling Until Decided | Status |
+## 2. Open Points (Tracked as Separate Assumptions — Pending Final Client Decision)
+| ID | Open Point | Assumption Recorded (Per Client Reply on 24 Dec 2026) | Status |
 | :--- | :--- | :--- | :--- |
-| OP-01 | Blank member numbers | Kept in a separate list (`quarantine_rows`) distinct from `NM`. | Pending |
-| OP-02 | Missing or unclear quantity, unit, or rate | Kept in a separate list (`quarantine_rows`) until confirmed. | Pending |
-| OP-03 | Variety spelling variations (e.g., Rashi/Rasi, Bette/Betta) | Used strictly as spelled in the ledgers without silent renaming. | Pending |
-| OP-04 | Tender "Accepted" column & missing historical tender sheets | Working strictly with the 12 ledger files provided. | Pending |
+| OP-01 | Blank member numbers | **Assumption:** Until decided, keep these rows in a separate quarantine list, distinct from non-member (`NM`) records. | Open / Pending |
+| OP-02 | Missing or unclear qty, unit, or rate | **Assumption:** Until decided, keep these rows in a separate quarantine list and do not load them into main analytics tables. | Open / Pending |
+| OP-03 | Variety spelling variations (Rashi/Rasi, Bette/Betta, etc.) | **Assumption:** Until decided, use the variety names strictly as they appear in the ledgers with no silent renaming. | Open / Pending |
+| OP-04 | Tender "Accepted" column & missing historical tender sheets | **Assumption:** Until decided, work strictly with the 12 monthly ledger files provided and do not invent or assume missing tender history. | Open / Pending |
