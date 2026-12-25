@@ -1,0 +1,13 @@
+source_file,raw_rows,loaded_clean,rate_corrected_from_kg,quarantined,reconciled
+TVAG_areca_2025_12.csv,396,392,145,4,True
+TVAG_areca_2026_01.csv,464,460,147,4,True
+TVAG_areca_2026_02.csv,440,433,139,7,True
+TVAG_areca_2026_03.csv,409,403,147,6,True
+TVAG_areca_2026_04.csv,384,378,125,6,True
+TVAG_areca_2026_05.csv,303,296,108,7,True
+TVAG_areca_2026_06.csv,202,197,57,5,True
+TVAG_areca_2026_07.csv,156,151,58,5,True
+TVAG_areca_2026_08.csv,135,127,40,8,True
+TVAG_areca_2026_09.csv,132,127,49,5,True
+TVAG_areca_2026_10.csv,241,234,85,7,True
+TVAG_areca_2026_11.csv,316,313,97,3,True

@@ -1,0 +1,68 @@
+_source_file,TXN_NO,TXN_DATE,TYPE,PARTY_CODE,MEMBER_NO,VARIETY,GRADE,QTY,UNIT,RATE,ADVANCE_ADJ,quarantine_reason
+TVAG_areca_2025_12.csv,TV10381,18-12-2025,Tender Sale,B1,,Betta,Hale,69.23,Bag,50270,,exact_duplicate
+TVAG_areca_2025_12.csv,TV10335,09/12/25,Tender Sale,B5,,Rashi Idi,Old,1,Qtl,465.5,,test_row
+TVAG_areca_2025_12.csv,TV10108,6-Dec-25,Member supply,F1314,M1896,Saraku,New,5,Qtl,422.74,,exact_duplicate
+TVAG_areca_2025_12.csv,TV10389,2025-12-20,Tender Sale,B5,,Sarak,Old,75,Qtl,49170,,exact_duplicate
+TVAG_areca_2026_01.csv,TV10497,11-01-2026,Purchase,F1146,M2251,Gorbalu,Current,1,Qtl,42980,5000,test_row
+TVAG_areca_2026_01.csv,TV10541,21/01/26,Purchase,F1001,,Bette,Old,10,Qtl,44650,,exact_duplicate
+TVAG_areca_2026_01.csv,TV10412,20-Jan-26,Kharidi,F1341,M2288,Gorbalu,Current,15,Qtl,48840,2500,exact_duplicate
+TVAG_areca_2026_01.csv,TV10595,29-01-2026,Kharidi,F1247,,Rashi,Old,100,Kg,490.58,,exact_duplicate
+TVAG_areca_2026_02.csv,TV11165,3-Feb-26,Kharidi,F1403,,Saraku,Old,10,Qtl,50540,5000,exact_duplicate
+TVAG_areca_2026_02.csv,TV10860,15/02/26,Kharidi,F1046,,Gora,Old,23.08,Bag,51890,,exact_duplicate
+TVAG_areca_2026_02.csv,TV11233,23-Feb-26,SALE,B4,,Saraku,Old,1,Bag,51070,,test_row
+TVAG_areca_2026_02.csv,TV11220,13-02-2026,Tender Sale,B1,,Sarak,Old,225,Qtl,51670,,exact_duplicate
+TVAG_areca_2026_02.csv,TV11186,03-02-2026,Member supply,F1067,NM,Saraku,Hosa,3,Qtl,44050,,exact_duplicate
+TVAG_areca_2026_02.csv,TV11229,5-Feb-26,SALE,B2,,Saraku,Hale,1,Bag,53890,,test_row
+TVAG_areca_2026_02.csv,TV10854,22-02-2026,Kharidi,F1206,M289,Rashi,Hosa,8,Qtl,455.94,,exact_duplicate
+TVAG_areca_2026_03.csv,TV11478,01/03/26,Kharidi,F1318,M3617,Betta,Hale,200,Kg,49630,"10,000",exact_duplicate
+TVAG_areca_2026_03.csv,TV11578,2026-03-29,Member supply,F1267,,Saraku,Current,1,Kg,453.18,5000,test_row
+TVAG_areca_2026_03.csv,TV11562,05-03-2026,Member supply,F1044,,Bette,Current,10,Qtl,50700,5000,exact_duplicate
+TVAG_areca_2026_03.csv,TV11504,27-03-2026,Purchase,F1393,,Betta,Previous year,8,Qtl,52870,5000,exact_duplicate
+TVAG_areca_2026_03.csv,TV11476,21-03-2026,Kharidi,F1223,NM,Rashi,Current,15.38,Bag,48160,"10,000",exact_duplicate
+TVAG_areca_2026_03.csv,TV11603,10/03/26,Kharidi,F1189,M108,Betta,Previous year,2,Qtl,54770,,exact_duplicate
+TVAG_areca_2026_04.csv,TV11737,19-04-2026,Purchase,F1402,M4458,Rasi,Old,3,Qtl,577.66,2500,exact_duplicate
+TVAG_areca_2026_04.csv,TV11743,06-04-2026,Kharidi,F1223,NM,Rashi,Old,1,Qtl,57360,,test_row
+TVAG_areca_2026_04.csv,TV11963,2026-04-13,Purchase,F1065,NM,Gorabalu,Hosa,1,Qtl,457.71,,exact_duplicate
+TVAG_areca_2026_04.csv,TV11922,2-Apr-26,Purchase,F1003,,Gorabalu,Previous year,1,Bag,51450,,test_row
+TVAG_areca_2026_04.csv,TV11768,2026-04-23,Kharidi,,NM,Gorbalu,Hosa,1,Kg,52250,,test_row
+TVAG_areca_2026_04.csv,TV12050,2026-04-17,Sale,B5,,Gora,Hale,30,Qtl,59440,,exact_duplicate
+TVAG_areca_2026_05.csv,TV12114,12-05-2026,Kharidi,F1154,NM,Saraku,Current,1,Bag,53170,,test_row
+TVAG_areca_2026_05.csv,TV12071,10-05-2026,Member supply,F1387,,Sarak,Hale,2,Qtl,50040,,exact_duplicate
+TVAG_areca_2026_05.csv,TV12271,28-05-2026,Purchase,F1193,NM,Betta,Hosa,8,Qtl,533.15,,exact_duplicate
+TVAG_areca_2026_05.csv,TV12216,2026-05-12,Member supply,F1037,NM,Rashi,New,5,Qtl,53390,2500,exact_duplicate
+TVAG_areca_2026_05.csv,TV12163,2026-05-21,Purchase,F1123,M4243,Rasi,New,7.69,Bag,543.66,,exact_duplicate
+TVAG_areca_2026_05.csv,TV12251,16-05-2026,Purchase,F1085,NM,Rasi,New,1,Qtl,55240,5000,exact_duplicate
+TVAG_areca_2026_05.csv,TV12271,28-05-2026,Purchase,F1193,NM,Betta,Hosa,8,Qtl,533.15,,exact_duplicate
+TVAG_areca_2026_06.csv,TV12538,2026-06-14,Tender Sale,B3,,Saraku,Current,1,Kg,56690,,test_row
+TVAG_areca_2026_06.csv,TV12548,03/06/26,Sale,B2,,Betta,Hosa,1,Qtl,49060,,test_row
+TVAG_areca_2026_06.csv,TV12426,18-06-2026,Kharidi,F1124,,Rashi Idi,Current,8,Qtl,53140,5000,exact_duplicate
+TVAG_areca_2026_06.csv,TV12411,18-06-2026,Kharidi,F1400,M3674,RASHI,Hale,12.31,Bag,60330,,exact_duplicate
+TVAG_areca_2026_06.csv,TV12412,12-Jun-26,Purchase,F1317,M4053,Sarak,Hale,2,Qtl,51970,,exact_duplicate
+TVAG_areca_2026_07.csv,TV12634,14-07-2026,Member supply,F1199,,Gorbalu,Previous year,1,Qtl,60000,5000,test_row
+TVAG_areca_2026_07.csv,TV12638,10-07-2026,Purchase,F1249,,Rasi,Hale,3,Qtl,52540,,exact_duplicate
+TVAG_areca_2026_07.csv,TV12558,2026-07-10,Member supply,F1096,,Bette,Old,10,Qtl,52640,"10,000",exact_duplicate
+TVAG_areca_2026_07.csv,TV12661,16-07-2026,Member supply,F1323,,Rasi,Current,7.69,Bag,53740,,exact_duplicate
+TVAG_areca_2026_07.csv,TV12565,17-07-2026,Kharidi,F1103,NM,Sarak,Old,1,Kg,57560,,test_row
+TVAG_areca_2026_08.csv,TV12817,22-Aug-26,Member supply,F1053,NM,Betta,New,200,Kg,45140,,exact_duplicate
+TVAG_areca_2026_08.csv,TV12733,29-08-2026,Purchase,F1237,,Bette,New,15,Qtl,45570,"10,000",exact_duplicate
+TVAG_areca_2026_08.csv,TV12797,2026-08-09,Purchase,F1082,M4215,Saraku,Hale,1,Qtl,574.53,5000,test_row
+TVAG_areca_2026_08.csv,TV12748,06/08/26,Member supply,F1286,M2080,Betta,Hosa,15.38,Bag,47180,"10,000",exact_duplicate
+TVAG_areca_2026_08.csv,TV12830,12/08/26,Sale,B4,,Gorabalu,New,1,Qtl,53480,,test_row
+TVAG_areca_2026_08.csv,TV12766,04-08-2026,Kharidi,F1110,NM,Gora,New,12.31,Bag,530.9,2500,exact_duplicate
+TVAG_areca_2026_08.csv,TV12708,27/08/26,Kharidi,F1098,M2613,Gorbalu,Old,2,Qtl,57330,2500,exact_duplicate
+TVAG_areca_2026_08.csv,TV12788,20/08/26,Member supply,F1032,M2228,Rasi,Current,100,Kg,48780,,exact_duplicate
+TVAG_areca_2026_09.csv,TV12935,13/09/26,Kharidi,F1037,,Bette,Previous year,1,Qtl,46860,,test_row
+TVAG_areca_2026_09.csv,TV12872,04-09-2026,Purchase,F1036,,Gora,Old,2,Qtl,56300,,exact_duplicate
+TVAG_areca_2026_09.csv,TV12834,16-09-2026,Kharidi,,NM,Saraku,Old,1,Qtl,504.18,,test_row
+TVAG_areca_2026_09.csv,TV12834,16-09-2026,Kharidi,,NM,Saraku,Old,5,Qtl,504.18,,exact_duplicate
+TVAG_areca_2026_09.csv,TV12945,14-09-2026,Sale,B5,,Saraku,Old,1500,Kg,51660,,exact_duplicate
+TVAG_areca_2026_10.csv,TV13098,10/10/26,Member supply,F1095,,Bette,Hale,1,Kg,52960,,test_row
+TVAG_areca_2026_10.csv,TV13177,21-10-2026,Sale,B3,,Saraku,New,4500,Kg,47390,,exact_duplicate
+TVAG_areca_2026_10.csv,TV13101,28-10-2026,Member supply,F1095,NM,Bette,New,1,Qtl,43740,2500,test_row
+TVAG_areca_2026_10.csv,TV12985,18/10/26,Member supply,F1259,NM,Betta,Hosa,5,Qtl,48410,2500,exact_duplicate
+TVAG_areca_2026_10.csv,TV13066,25-Oct-26,Purchase,F1104,M4773,Rashi,Old,15.38,Bag,486.69,5000,exact_duplicate
+TVAG_areca_2026_10.csv,TV13097,2026-10-30,Kharidi,F1228,NM,Rashi Idi,Hale,10,Qtl,49690,,exact_duplicate
+TVAG_areca_2026_10.csv,TV13158,17/10/26,Purchase,F1216,,Rasi,Hosa,4.62,Bag,45450,"10,000",exact_duplicate
+TVAG_areca_2026_11.csv,TV13439,30-Nov-26,Kharidi,F1004,NM,Bette,Current,8,Qtl,42380,5000,exact_duplicate
+TVAG_areca_2026_11.csv,TV13381,02-11-2026,Purchase,F1175,M1396,Sarak,Hale,1,Qtl,462.17,2500,exact_duplicate
+TVAG_areca_2026_11.csv,TV13308,01-11-2026,Kharidi,F1098,M2002,Saraku,Current,3,Qtl,47370,,exact_duplicate
