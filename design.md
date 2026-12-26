@@ -1,75 +1,311 @@
 # HarvestIQ Release 1.0 — Design Document
+
 **Client:** Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 **Project:** Arecanut Procurement and Tender Analytics  
-**Document Version:** 1.0 (Draft for Client Approval)  
-**Date:** December 25, 2026  
+**Version:** 1.1 — Revised Draft for Client Approval  
+**Date:** 26 December 2026  
+**Status:** Awaiting Written Client Approval
 
 ---
 
-## 1. Data flow
-- **Input files:** Twelve monthly client ledger exports (`TVAG_arecanut_Dec25_Nov26.zip`, CSV format, Dec 2025 – Nov 2026, unedited as received) plus public daily wholesale market prices and arrivals for Arecanut at **Shivamogga** and **Sagar** APMCs downloaded from **CEDA Agri Market Data** (`agmarknet.ceda.ashoka.edu.in`) as the primary source, supplemented by `agmarknet.gov.in` only for any missing recent weeks.
-- **Cleaning steps:** Schema and column validation via `pandera` (halting on critical failures); quarantining exact duplicates, test rows, and invalid records with explicit reasons; PII removal/pseudonymization (`PARTY_NAME` and `MOBILE` stripped outside raw storage, replaced by member/buyer codes); unit standardization to **Quintals** (`1 Bag = 65 kg`, `Kg -> Qtl`); rate normalization (rate `< 1,000` treated as per kg and multiplied by `100`, otherwise per quintal); separating advance adjustments before calculating member rates; mapping `Chali` to `Rashi`; and tagging missing APMC trading days without silent filling.
-- **Output tables:** Processed **Parquet** files queried through **DuckDB** clean SQL views and dimensional/fact tables (`dim_member`, `dim_variety`, `dim_calendar`, `fact_member_supply`, `fact_tender_sales`, `fact_apmc_prices`, and `quarantine_rows`) serving the **Streamlit** board dashboard, Data Quality Note, and Findings Report.
+## 1. Project Overview
 
-*One-command rebuild:* All steps run deterministically via a single reproducible command (`python -m src.run_pipeline` / Docker container) with raw files excluded from Git version control.
+HarvestIQ Release 1.0 is designed to analyse arecanut procurement and tender sales data from Tunga Valley Areca Growers' Cooperative Society Ltd.
 
----
+The project aims to provide reliable information about:
 
-## 2. Tables (DuckDB Schema)
+- Member and non-member procurement.
+- Arecanut varieties and grades.
+- Tender sales and selling prices.
+- Member payment periods.
+- Public APMC market price comparisons.
+- Changes in member supply.
+- Data quality and transaction reconciliation.
 
-| Table Name | Type | Description | Key Columns |
-| :--- | :--- | :--- | :--- |
-| `dim_member` | Dimension | Coded member and non-member entities (no PII). | `member_code`, `is_member` (`M` / `NM` / `BLANK_PENDING`) |
-| `dim_variety` | Dimension | Arecanut types and standardized mapping per client rules. | `variety_raw`, `variety_group` (`Chali -> Rashi`), `grade_raw`, `crop_year` (`New` / `Old`) |
-| `dim_calendar` | Dimension | Daily calendar for Dec 2025 – Nov 2026 with cooperative tender weeks. | `date`, `month`, `tender_week_id` (Thu–Wed), `is_trading_day` |
-| `fact_member_supply` | Fact | Validated member/non-member procurement transactions. | `txn_no`, `txn_date`, `member_code`, `variety_group`, `crop_year`, `qty_qtl`, `rate_per_qtl_pre_adv`, `advance_adj`, `days_to_pay`, `branch` |
-| `fact_tender_sales` | Fact | Weekly tender sales transactions. | `txn_no`, `tender_date`, `tender_week_id`, `variety_group`, `crop_year`, `qty_qtl`, `sale_rate_per_qtl`, `buyer_code` |
-| `fact_apmc_prices` | Fact | Daily public market prices & arrivals (Shivamogga & Sagar). | `date`, `market_name`, `variety_apmc`, `min_price_qtl`, `modal_price_qtl`, `max_price_qtl`, `arrivals_qtl`, `source_name`, `download_date` |
-| `quarantine_rows` | Audit | Rows excluded or held pending clarification with reason codes. | `source_file`, `txn_no`, `row_hash`, `quarantine_reason` (e.g., `duplicate`, `test_row`, `advance_only`, `blank_member_pending`) |
+The analysis uses the twelve monthly ledger files provided by the client, covering December 2025 to November 2026, and public APMC market data for Shivamogga and Sagar.
 
----
+No additional historical tender records will be assumed or invented.
 
-## 3. Measures (Defined Once in SQL)
+## 2. Data Sources
 
-| Measure | Definition / Formula | BRD Rule |
-| :--- | :--- | :--- |
-| **Quantity (Quintals)** | `Bag * 0.65`, `Kg / 100`, `Qtl * 1` | Rule 1 |
-| **Rate per Quintal (Normalized)** | If `rate < 1,000` then `rate * 100`, else `rate` | Rule 2 |
-| **Effective Member Rate** | `(Total Amount Before Advance Adjustment) / qty_qtl` | Rule 4 |
-| **Benchmark APMC Price** | Shivamogga APMC daily modal price for same type & crop year. For **Old crop**, use published `"old"` price where available, else `modal_price * 1.08`. Compare only if APMC has **≥ 10 days** of prices in that month; else `"no market data"`. | Rule 3 & Dec 24 Client Reply |
-| **Member Gain / Loss vs. Market** | `Effective Member Rate - Benchmark APMC Price` (per quintal & total) | R12 |
-| **Tender Price vs. APMC** | Weekly tender sale price compared against Shivamogga APMC average modal price in the same **Thursday–Wednesday** tender week. | Rule 6 / R13 |
-| **Tender Margin** | `Tender Sale Rate - Avg(Effective Member Rate for same type in prior 4 weeks)` | R16 |
-| **Days to Pay** | `Payment Date - Supply Date` (in days) | R14 |
-| **At-Risk / Drifting Members** | Coded members whose annual supply dropped by **≥ 50%** compared to baseline period. | R18 |
+| Source | Description |
+|---|---|
+| Client monthly ledgers | Twelve monthly CSV files covering Dec 2025–Nov 2026 |
+| CEDA Agri Market Data | Public arecanut market prices and arrivals |
+| Agmarknet | Alternative public market data source, subject to availability and verification |
 
----
+All original client files must be preserved without modification.
 
-## 4. Checks (Validation Rules via `pandera` & SQL Reconciliation)
+For every public market dataset, the following information must be recorded:
 
-1. **Row Reconciliation:** For every monthly file, `Raw Rows = Loaded Valid Rows + Loaded With Stated Correction + Quarantined Rows`. Any mismatch halts the pipeline.
-2. **Schema & Type Checks:** Mandatory columns present, dates parsed cleanly across multiple formats, numeric values positive (`qty_qtl > 0`, `rate > 0`).
-3. **Duplicates & Test Rows:** Exact duplicates and test entries flagged, set aside into `quarantine_rows`, and listed in the Data Quality Note.
-4. **Public Market Data Checks:** One row per market/variety/day; `min_price <= modal_price <= max_price`; missing market days explicitly listed (never silently imputed).
-5. **Privacy (PII) Check:** Automated assertion verifying zero raw `PARTY_NAME` or `MOBILE` values exist in Parquet outputs, DuckDB tables, logs, or Streamlit exports.
-6. **Non-Functional Targets:** Dashboard loads in **< 5 seconds** on a standard laptop; responsive layout for both projector and mobile screens; pipeline run twice on a clean machine yields identical row counts and tables.
+- Source website.
+- Market name.
+- Commodity and variety.
+- Date range.
+- Download date.
+- Original filename.
+- Missing dates and unavailable observations.
 
----
+**Important:** Public market data has not yet been successfully obtained for the complete required period. Missing market observations must not be fabricated or estimated.
 
-## 5. Assumptions & Client Clarifications (Decision Log — 24 Dec 2026)
+## 3. Data Processing and Flow
 
-Based on written responses from **Shwetha Hegde** (Chief Executive) on 24 December 2026:
-1. **Saraku & Gorabalu:** Included in APMC comparison **only** where APMC has at least **10 days** of prices in the month; otherwise marked `"no market data"`.
-2. **Chali:** Treated as **Rashi**.
-3. **Advance-only rows (no supply):** Set aside in `quarantine_rows` with reason `"advance only"`.
-4. **Blank member numbers & missing/unclear qty/unit/rate (Pending Decision):** Kept in a separate quarantine list until client decides.
-5. **Variety spelling variations (Pending Decision):** Kept as they appear in the ledgers until client confirms standardization mapping.
-6. **Tender "Accepted" column & missing historical tender sheets (Pending Decision):** Working strictly with the 12 monthly ledger files provided.
+The proposed processing flow is:
 
----
+1. Load the twelve original monthly ledger files.
+2. Record the source filename and original row number.
+3. Validate required columns and data types.
+4. Identify duplicates, test records and invalid transactions.
+5. Standardize dates, quantities, units and rates.
+6. Separate advance adjustments from supply rates.
+7. Apply confirmed client decisions.
+8. Keep unresolved records in separate quarantine categories.
+9. Generate cleaned analytical tables.
+10. Generate reconciliation reports and data quality summaries.
+11. Use the verified analytical data for dashboard reporting.
 
-## 6. Approval Sign-off
-- **Status:** Submitted for client approval — *Build paused beyond first data slice until written OK is received.*
-- **Submitted Date:** `[Insert Date Sent]`
-- **Approved By:** Shwetha Hegde (Chief Executive, Tunga Valley Areca Growers' Cooperative Society Ltd.)
-- **Approval Date:** `[Pending]`
+### Data flow
+
+Raw monthly files → Validation → Cleaning → Row reconciliation → Analytical tables → Dashboard and reports.
+
+## 4. Row Accounting and Reconciliation
+
+Every original source row must be accounted for exactly once.
+
+Each source row should contain:
+
+- Source filename.
+- Source row number.
+- Row hash.
+- Final processing status.
+- Correction details, if applicable.
+- Quarantine reason, if applicable.
+
+Each row must have one of the following statuses:
+
+| Status | Description |
+|---|---|
+| Loaded | Accepted without correction |
+| Corrected and loaded | Accepted after a documented correction |
+| Quarantined | Excluded from the main analytical tables with a recorded reason |
+
+The reconciliation formula is:
+
+`Raw Rows = Loaded Rows + Corrected-and-Loaded Rows + Quarantined Rows`
+
+A corrected row must not be counted as an additional row.
+
+The current Data Quality Note reports 3,578 raw rows, 3,511 cleaned rows and 67 quarantined rows. These figures must be verified against the row-level reconciliation output before final acceptance.
+
+## 5. Proposed Analytical Tables
+
+The following tables describe the proposed logical data design. They should not be interpreted as confirmation that every table has already been implemented.
+
+| Table | Purpose | Record Level |
+|---|---|---|
+| dim_member | Stores coded member and non-member information | One row per member code or pending identity |
+| dim_variety | Stores original variety names and grades | One row per variety/grade combination |
+| dim_calendar | Stores dates, months and tender weeks | One row per calendar date |
+| fact_member_supply | Stores member and non-member supply transactions | One row per supply transaction |
+| fact_tender_sales | Stores tender sale transactions | One row per tender sale |
+| fact_apmc_prices | Stores public market prices and arrivals | One row per market, variety and date |
+| quarantine_rows | Stores excluded or pending records | One row per quarantined source record |
+| row_reconciliation | Tracks every source row and its final status | One row per source record |
+
+### 5.1 How the Tables Are Built
+
+**dim_member**
+
+Created using available coded member identifiers. NM records are kept separate from blank member numbers.
+
+**dim_variety**
+
+Stores the original ledger variety spelling and grade. Approved classifications are maintained separately so original information is not lost.
+
+**dim_calendar**
+
+Generated for the reporting period. Each date is assigned to its corresponding month and Thursday–Wednesday tender week.
+
+**fact_member_supply**
+
+Created from records classified as member or non-member supply transactions after validation.
+
+**fact_tender_sales**
+
+Created from records classified as tender sales after validation.
+
+**fact_apmc_prices**
+
+Created from verified public market price and arrivals observations. Each record includes market, date, variety and source details.
+
+**quarantine_rows**
+
+Stores records excluded from main analytical tables, along with their source information and reason.
+
+**row_reconciliation**
+
+Connects the original input records to their final processing status and makes sure that every row is accounted for.
+
+### 5.2 Relationships
+
+- Member supply records link to the member, variety and calendar tables.
+- Tender sales link to the variety and calendar tables.
+- APMC records link to the calendar and variety information.
+- All source transactions retain their original source-row identifiers for traceability.
+
+## 6. Data Cleaning and Business Rules
+
+| Item | Business Rule |
+|---|---|
+| Bag conversion | 1 bag = 65 kg = 0.65 quintal |
+| Kilogram conversion | 100 kg = 1 quintal |
+| Quantity standardization | Convert quantities to quintals |
+| Rate conversion | Rate below ₹1,000 is treated as per kg and multiplied by 100; otherwise it is treated as per quintal |
+| Effective member rate | Calculate using amount before advance adjustment divided by quantity |
+| Advance-only records | Set aside with reason `advance only` |
+| Chali | Treat as Rashi |
+| Saraku and Gorabalu | Include in APMC comparison only when at least 10 days of market prices are available in the month |
+| Insufficient APMC data | Mark as `no market data` |
+| Blank member numbers | Keep separate from NM records pending client confirmation |
+| Missing or unclear quantity, unit or rate | Keep in a separate quarantine list |
+| Variety spelling differences | Preserve original ledger names until client confirmation |
+
+For Old crop, use a published Old price where available. Otherwise, apply the BRD's specified 8% adjustment to the modal price.
+
+## 7. Measures and Calculations
+
+All measures must be defined once and reused consistently.
+
+| Measure | Calculation |
+|---|---|
+| Quantity in quintals | Bag × 0.65; Kg ÷ 100; Qtl × 1 |
+| Normalized rate | Rate × 100 if rate is below 1,000; otherwise unchanged |
+| Effective member rate | Amount before advance adjustment ÷ quantity in quintals |
+| Member rate vs market | Effective member rate − applicable APMC benchmark |
+| Tender price vs APMC | Tender sale price compared with the APMC price for the same tender week and type |
+| Tender margin | Tender sale rate − average effective member rate for the same type in the previous four weeks |
+| Days to pay | Payment date − supply date |
+| Member supply reduction | Identify coded members whose supply has fallen by 50% or more against the agreed comparison period |
+
+Tender weeks run from Thursday to Wednesday.
+
+The tender margin must use the average effective member rate for the same type in the previous four weeks. If the required historical data is unavailable, the measure must be marked unavailable rather than calculated using a different formula.
+
+## 8. Data Quality Checks
+
+The following checks will be applied:
+
+1. **Row reconciliation:** Confirm that every raw row has exactly one final status.
+2. **Schema validation:** Check required columns and data types.
+3. **Date validation:** Identify invalid or unparseable dates.
+4. **Quantity validation:** Check positive quantities and valid units.
+5. **Rate validation:** Check positive rates and documented rate conversions.
+6. **Duplicate validation:** Identify duplicate records and record their treatment.
+7. **Transaction validation:** Distinguish supply transactions, tender sales and advance-only records.
+8. **APMC validation:** Check duplicate market/date/variety records and verify minimum, modal and maximum price relationships.
+9. **Missing market days:** List missing days separately for each market and variety. Do not silently fill missing values.
+10. **Privacy validation:** Remove direct personal details such as names and mobile numbers from analytical outputs.
+11. **Repeatability:** Repeated processing of the same inputs should produce consistent row counts and analytical results.
+
+## 9. Public Market Data Handling
+
+The required public market data consists of daily arecanut modal prices and arrivals for Shivamogga and Sagar APMCs.
+
+The source and download date must be recorded for every dataset.
+
+The current Data Quality Note reports that attempts to obtain the required observations from CEDA and Agmarknet did not provide usable data for the complete required period.
+
+Therefore:
+
+- No missing market prices will be invented.
+- Missing dates will be documented.
+- Market comparisons will only be calculated when verified data is available.
+- Measures affected by unavailable market data will be clearly marked.
+- The client will be informed of any impact on market comparison reports.
+
+## 10. Client Decisions and Open Assumptions
+
+### 10.1 Confirmed Decisions
+
+**D-01 — Project Scope**
+
+Use the twelve monthly ledger files and public APMC data for Shivamogga and Sagar only.
+
+**D-02 — Saraku and Gorabalu**
+
+Include both varieties in comparisons only where at least ten days of APMC prices are available in the month. Otherwise, mark as `no market data`.
+
+**D-03 — Chali**
+
+Treat Chali as Rashi.
+
+**D-04 — Advance-only Records**
+
+Set aside advance records without a supply transaction using the reason `advance only`.
+
+### 10.2 Open Points
+
+**OP-01 — Blank Member Numbers**
+
+Assumption: Keep blank member numbers in a separate list, distinct from NM records, until the client confirms the treatment.
+
+**OP-02 — Missing or Unclear Quantity, Unit or Rate**
+
+Assumption: Keep affected records in a separate quarantine list and exclude them from the main analytical tables until clarified.
+
+**OP-03 — Variety Spelling Differences**
+
+Assumption: Preserve original ledger names without silent renaming until the client confirms the mapping.
+
+**OP-04 — Meaning of Tender "Accepted" Column**
+
+The meaning of the Accepted column in the tender report format remains unconfirmed. Its interpretation will not be treated as a confirmed business rule.
+
+**OP-05 — Missing Historical Weekly Tender Reports**
+
+Assumption: Use only the twelve monthly ledger files provided by the client. Do not invent missing weekly tender reports or historical records.
+
+## 11. Risks and Mitigation
+
+| Risk | Possible Impact | Mitigation |
+|---|---|---|
+| Public APMC data unavailable | Market comparison cannot be completed | Document missing data and mark affected measures unavailable |
+| Blank member numbers | Incorrect member identification | Keep separate from NM records |
+| Missing or unclear transaction values | Incorrect quantities and rates | Quarantine affected records |
+| Variety spelling inconsistencies | Incorrect grouping and comparison | Preserve original names until confirmation |
+| Unclear Accepted column | Incorrect tender interpretation | Record as an open point |
+| Missing historical tender reports | Incomplete weekly analysis | Use only available source records |
+| Personal information in raw ledgers | Privacy exposure | Restrict raw files and remove direct identifiers from analytical outputs |
+| Incorrect unit or rate conversion | Incorrect financial measures | Apply documented rules and verify sample calculations |
+| Incomplete row reconciliation | Missing or double-counted transactions | Enforce source-row-level reconciliation |
+
+## 12. Deliverables and Acceptance Criteria
+
+### Planned Deliverables
+
+1. Cleaned and traceable analytical tables.
+2. Row reconciliation report.
+3. Data Quality Note.
+4. Streamlit dashboard.
+5. Findings report of no more than six pages.
+6. Documented processing and calculation rules.
+
+### Acceptance Criteria
+
+- Every source row is accounted for.
+- Corrections and quarantine reasons are documented.
+- Quantity and rate conversions follow the BRD.
+- Tender margin matches a manual calculation for a test case.
+- Member supply reductions can be traced to coded records.
+- No direct farmer names or mobile numbers appear in analytical outputs.
+- The dashboard and reports can be reproduced from the documented inputs.
+
+## 13. Approval and Build Boundary
+
+**Current Status:** Submitted for client review. Written approval is pending.
+
+Only the agreed first data-processing slice may proceed. Work beyond the first slice must remain paused until written client approval is received.
+
+**Submitted Date:** 26 December 2026  
+**Client Approval:** Pending  
+**Approval Date:** Pending
