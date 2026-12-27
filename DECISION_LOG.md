@@ -2,7 +2,7 @@ Decision Log — HarvestIQ Release 1.0
 
 Client: Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 Project: Arecanut Procurement and Tender Analytics  
-Last Updated: 26 December 2026
+Last Updated: 27 December 2026
 
 
 
