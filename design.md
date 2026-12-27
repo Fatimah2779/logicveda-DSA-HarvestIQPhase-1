@@ -372,7 +372,6 @@ The comparison period for identifying members whose supply has fallen by 50% or 
 - The dashboard and reports can be reproduced from the documented inputs.
 - The pipeline can rebuild all outputs using one documented command.
 - The pipeline produces consistent results when run twice in a clean environment.
-- Automated tests cover every validation rule and analytical measure.
 - Member supply can be analysed by coded member and branch over the reporting year.
 - Original raw client files are excluded from version control.
 - All twelve monthly files have corresponding processing and reconciliation results.
