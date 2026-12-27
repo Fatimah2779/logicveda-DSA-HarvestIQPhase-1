@@ -6,7 +6,7 @@
 
 
 
-## 1.Confirmed Scope and Decisions
+## 1. Confirmed Scope and Decisions
 
 The following decisions are based on written responses from Shwetha Hegde, Chief Executive, on 24 December 2026.
 
@@ -19,7 +19,7 @@ The following decisions are based on written responses from Shwetha Hegde, Chief
 | D-05 | Rate comparison before advance adjustment | Calculate and compare effective member rates before deducting any advance. | Confirmed |
 
 
-## 2.Open Points and Assumptions
+## 2. Open Points and Assumptions
 
 The following points remain open. The assumptions below are recorded for Release 1.0 until the client provides a final decision.
 
@@ -84,7 +84,7 @@ The following points remain open. The assumptions below are recorded for Release
 **Status:** Pending Client Confirmation.
 
 
-## 3.Scope Restrictions
+## 3. Scope Restrictions
 
 1. Use only the twelve monthly client ledger files and the agreed public APMC data sources.
 2. Do not invent missing transactions, prices or historical tender reports.
@@ -94,14 +94,14 @@ The following points remain open. The assumptions below are recorded for Release
 6. Do not proceed beyond the first agreed data-processing slice until written client approval is received.
 
 
-## 4.Change History
+## 4. Change History
 
 | Date | Change | Reason |
 | 24 December 2026 | Recorded confirmed client decisions D-01 to D-04 and open assumptions OP-01 to OP-05. | Written client clarification |
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
 | 27 December 2026 | Documented the pre-advance rate comparison rule, proposed six-month supply comparison periods, and Old crop adjustment steps. | Incorporated client review feedback. |
 
-## 5.Approval Status
+## 5. Approval Status
 
 **Current Status**: Open points documented; final client confirmation pending.
 
