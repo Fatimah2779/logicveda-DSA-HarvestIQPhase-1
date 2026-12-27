@@ -28,25 +28,24 @@ No additional historical tender records will be assumed or invented.
 
 ## 2. Data Sources
 
-| Source | Description |
-|---|---|
-| Client monthly ledgers | Twelve monthly CSV files covering Dec 2025–Nov 2026 |
-| CEDA Agri Market Data | Public arecanut market prices and arrivals |
-| Agmarknet | Alternative public market data source, subject to availability and verification |
+The project uses the following data sources:
 
-All original client files must be preserved without modification.
+### 2.1 Client Data
+- Twelve monthly ledger files provided by Tunga Valley Areca Growers' Cooperative Society Ltd.
+- Coverage: December 2025 to November 2026.
+- Original files will be preserved without manual modification.
+- Each source row will be tracked using its original filename and row number.
 
-For every public market dataset, the following information must be recorded:
+### 2.2 Public APMC Market Data
+- **Primary source:** Government of India Agmarknet (https://agmarknet.gov.in/).
+- **Alternative access:** Variety-wise Daily Market Prices dataset available through data.gov.in.
+- Required markets: Shivamogga and Sagar.
+- Required information: Daily modal prices and arrivals for arecanut.
+- Required period: 1 December 2025 to the latest available date within the project period.
 
-- Source website.
-- Market name.
-- Commodity and variety.
-- Date range.
-- Download date.
-- Original filename.
-- Missing dates and unavailable observations.
+The team will record the source, download date, market, commodity, selected filters, date range, and original downloaded filename.
 
-**Important:** Public market data has not yet been successfully obtained for the complete required period. Missing market observations must not be fabricated or estimated.
+Public market data will not be manually edited. Missing dates or unavailable records will be documented rather than estimated or fabricated.
 
 ## 3. Data Processing and Flow
 
@@ -207,21 +206,43 @@ The following checks will be applied:
 10. **Privacy validation:** Remove direct personal details such as names and mobile numbers from analytical outputs.
 11. **Repeatability:** Repeated processing of the same inputs should produce consistent row counts and analytical results.
 
-## 9. Public Market Data Handling
+## 9. Public Market Data Collection
 
-The required public market data consists of daily arecanut modal prices and arrivals for Shivamogga and Sagar APMCs.
+### 9.1 Required Data
+The project requires daily wholesale modal prices and arrivals for arecanut from the following markets:
+- Shivamogga APMC
+- Sagar APMC
 
-The source and download date must be recorded for every dataset.
+The required period is 1 December 2025 to 30 November 2026, subject to the latest data available from the official source.
 
-The current Data Quality Note reports that attempts to obtain the required observations from CEDA and Agmarknet did not provide usable data for the complete required period.
+### 9.2 Data Source
+The required public market data will be obtained from:
+- Agmarknet (Government of India): https://agmarknet.gov.in/
+- data.gov.in – Variety-wise Daily Market Prices dataset.
 
-Therefore:
+### 9.3 Data Collection and Tracking
+For every downloaded dataset, the team will record:
+- Source website and dataset details.
+- Download date.
+- Market and commodity selected.
+- Date range and filters used.
+- Original downloaded filename.
 
-- No missing market prices will be invented.
-- Missing dates will be documented.
-- Market comparisons will only be calculated when verified data is available.
-- Measures affected by unavailable market data will be clearly marked.
-- The client will be informed of any impact on market comparison reports.
+### 9.4 Missing or Unavailable Data
+- Public market data will not be manually edited or fabricated.
+- Missing dates and unavailable market records will be documented.
+- Comparisons will only be performed when verified market data is available for the required market, date, and arecanut type.
+- If sufficient verified data is unavailable, the corresponding comparison will be marked as unavailable, with the reason documented.
+
+### 9.5 Data Validation
+Downloaded data will be checked for:
+- Valid market names.
+- Correct commodity and variety.
+- Valid dates.
+- Available modal prices and arrivals.
+- Duplicate records and missing values.
+
+All data collection limitations will be included in the Data Quality Note.
 
 ## 10. Client Decisions and Open Assumptions
 
