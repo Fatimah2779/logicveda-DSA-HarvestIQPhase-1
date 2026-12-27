@@ -215,17 +215,22 @@ The tender margin must use the average effective member rate for the same type i
 
 The following checks will be applied:
 
-1. **Row reconciliation:** Confirm that every raw row has exactly one final status.
-2. **Schema validation:** Check required columns and data types.
-3. **Date validation:** Identify invalid or unparseable dates.
-4. **Quantity validation:** Check positive quantities and valid units.
-5. **Rate validation:** Check positive rates and documented rate conversions.
-6. **Duplicate validation:** Identify duplicate records and record their treatment.
-7. **Transaction validation:** Distinguish supply transactions, tender sales and advance-only records.
-8. **APMC validation:** Check duplicate market/date/variety records and verify minimum, modal and maximum price relationships.
-9. **Missing market days:** List missing days separately for each market and variety. Do not silently fill missing values.
-10. **Privacy validation:** Remove direct personal details such as names and mobile numbers from analytical outputs.
-11. **Repeatability:** Repeated processing of the same inputs should produce consistent row counts and analytical results.
+## 8. Data Quality Checks
+
+The following checks will be applied during every pipeline run:
+
+1. **Row reconciliation:** Confirm that every raw row has exactly one final status: Loaded, Corrected and loaded, or Quarantined.
+2. **Schema validation:** Check every required column for its presence, expected data type and valid values on every run. If a required check fails, stop processing and display a clear error message.
+3. **Date validation:** Identify invalid or unparseable dates and record affected rows.
+4. **Quantity validation:** Check positive quantities and valid units. Verify all quantity conversions to quintals.
+5. **Rate validation:** Check positive rates and apply only documented rate conversions.
+6. **Duplicate validation:** Identify exact duplicate records, set them aside and list them with their source details and reason.
+7. **Test record validation:** Identify test records, set them aside and list them with their source details and reason.
+8. **Transaction validation:** Distinguish supply transactions, tender sales and advance-only records.
+9. **APMC validation:** Check duplicate market/date/variety records and verify minimum, modal and maximum price relationships.
+10. **Missing market days:** List missing days separately for each market and variety. Do not silently fill missing values.
+11. **Privacy validation:** Ensure direct personal details such as names and mobile numbers do not appear in analytical outputs.
+12. **Repeatability:** Repeated processing of the same inputs should produce consistent row counts and analytical results.
 
 ## 9. Public Market Data Collection
 
