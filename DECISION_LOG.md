@@ -63,7 +63,7 @@ Client Response:No additional weekly historical tender sheets are available.
 
 Assumption:Work strictly with the twelve monthly ledger files provided. Do not invent missing weekly tender reports or historical tender records.
 
-Status:Open / Pending Data Availability
+Status:Closed — Client confirmed no additional historical weekly tender reports are available.
 
 
 3.Scope Restrictions
