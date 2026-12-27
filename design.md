@@ -333,6 +333,10 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 
 The comparison period for identifying members whose supply has fallen by 50% or more requires client confirmation. No comparison period will be assumed until confirmed.
 
+**OP-07 — Old Crop 8% Price Adjustment**
+
+The method and direction for applying the 8% adjustment to Old crop require client confirmation. Until confirmed, this adjustment will not be applied.
+
 ## 11. Risks and Mitigation
 
 | Risk | Possible Impact | Mitigation |
