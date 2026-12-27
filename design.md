@@ -243,8 +243,6 @@ All measures must be defined once and reused consistently.
 - Compare the total supply of each coded member across these two equal six-month periods.
 - Identify members whose second-period supply is 50% or less than their first-period supply.
 
-This is a proposed assumption based on the available twelve-month dataset and remains subject to client confirmation.
-
 **Status:** Until written confirmation is received, the member supply reduction measure will remain pending and will not be finalised.
 
 Tender weeks run from Thursday to Wednesday.
