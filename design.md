@@ -201,8 +201,8 @@ All measures must be defined once and reused consistently.
 | Quantity in quintals | Bag × 0.65; Kg ÷ 100; Qtl × 1 |
 | Normalized rate | Rate × 100 if rate is below 1,000; otherwise unchanged |
 | Effective member rate | Amount before advance adjustment ÷ quantity in quintals |
-| Member rate vs market | Effective member rate − applicable APMC benchmark |
-| Tender price vs APMC | Tender sale price compared with the APMC price for the same tender week and type |
+| Member rate vs market | Compare the effective member purchase rate with the Shivamogga APMC modal price for the same arecanut type on the same day. |
+| Tender price vs APMC | Compare the tender sale price with the APMC modal price for the same arecanut type during the same tender week. |
 | Tender margin | Tender sale rate − average effective member rate for the same type in the previous four weeks |
 | Days to pay | Payment date − supply date |
 | Member supply reduction | Identify coded members whose supply has fallen by 50% or more against the agreed comparison period |
