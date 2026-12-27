@@ -67,6 +67,21 @@ The proposed processing flow is:
 
 Raw monthly files → Validation → Cleaning → Row reconciliation → Analytical tables → Dashboard and reports.
 
+### 3.1 Technology Stack
+
+The project will use the following technologies as specified in the BRD:
+
+- Python 3.11 or later for data processing.
+- DuckDB for analytical data storage and querying.
+- Parquet for storing processed data.
+- Polars or pandas for data manipulation.
+- Pandera or Great Expectations for data validation.
+- Streamlit for the dashboard.
+- Docker for environment consistency.
+- GitHub Actions for automated testing and validation.
+
+The final implementation will follow the agreed project requirements.
+
 ## 4. Row Accounting and Reconciliation
 
 Every original source row must be accounted for exactly once.
@@ -152,6 +167,7 @@ Connects the original input records to their final processing status and makes s
 
 ### 5.2 Relationships
 
+- Tender sales records link to the buyer table using coded buyer identifiers, where available.
 - Member supply records link to the member, variety and calendar tables.
 - Tender sales link to the variety and calendar tables.
 - APMC records link to the calendar and variety information.
