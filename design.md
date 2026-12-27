@@ -82,6 +82,16 @@ The project will use the following technologies as specified in the BRD:
 
 The final implementation will follow the agreed project requirements.
 
+### 3.2 Reproducibility and Development Practices
+
+- The complete pipeline should rebuild the analytical outputs using one documented command.
+- Processing must use the original client files as received and public market data as downloaded.
+- Original raw files must never be manually modified.
+- All corrections must be implemented through documented code rules with reasons.
+- The pipeline must be tested by running it twice on a clean environment and checking that the outputs and row counts are consistent.
+- Code changes will be maintained in the project GitHub repository and submitted through reviewed pull requests.
+- Automated tests must run for every pull request.
+
 ## 4. Row Accounting and Reconciliation
 
 Every original source row must be accounted for exactly once.
@@ -111,6 +121,8 @@ A corrected row must not be counted as an additional row.
 
 The current Data Quality Note reports 3,578 raw rows, 3,511 cleaned rows and 67 quarantined rows. These figures must be verified against the row-level reconciliation output before final acceptance.
 
+Exact duplicate records and test records will be set aside with their original source details and documented reasons. They will remain traceable through the row reconciliation process and will not be silently deleted.
+
 ## 5. Proposed Analytical Tables
 
 The following tables describe the proposed logical data design. They should not be interpreted as confirmation that every table has already been implemented.
@@ -126,6 +138,7 @@ The following tables describe the proposed logical data design. They should not 
 | quarantine_rows | Stores excluded or pending records | One row per quarantined source record |
 | row_reconciliation | Tracks every source row and its final status | One row per source record |
 | dim_buyer | Stores coded buyer information without exposing personal details | One row per buyer code |
+| dim_branch | Stores coded branch information | One row per branch code |
 
 ### 5.1 How the Tables Are Built
 
@@ -172,6 +185,7 @@ Connects the original input records to their final processing status and makes s
 - Tender sales link to the variety and calendar tables.
 - APMC records link to the calendar and variety information.
 - All source transactions retain their original source-row identifiers for traceability.
+- Member supply records link to the branch table using available branch identifiers.
 
 ## 6. Data Cleaning and Business Rules
 
@@ -206,14 +220,13 @@ All measures must be defined once and reused consistently.
 | Tender margin | Tender sale rate − average effective member rate for the same type in the previous four weeks |
 | Days to pay | Payment date − supply date |
 | Member supply reduction | Identify coded members whose supply has fallen by 50% or more against the agreed comparison period |
+| Member supply by branch | Calculate total supply by coded member and branch over the reporting year |
+The comparison period for identifying members whose supply has fallen by 50% or more must be confirmed by the client. Until confirmed, this measure will remain pending and will not use an assumed comparison period.
 
 Tender weeks run from Thursday to Wednesday.
 
 The tender margin must use the average effective member rate for the same type in the previous four weeks. If the required historical data is unavailable, the measure must be marked unavailable rather than calculated using a different formula.
 
-## 8. Data Quality Checks
-
-The following checks will be applied:
 
 ## 8. Data Quality Checks
 
@@ -231,6 +244,8 @@ The following checks will be applied during every pipeline run:
 10. **Missing market days:** List missing days separately for each market and variety. Do not silently fill missing values.
 11. **Privacy validation:** Ensure direct personal details such as names and mobile numbers do not appear in analytical outputs.
 12. **Repeatability:** Repeated processing of the same inputs should produce consistent row counts and analytical results.
+13. **Source file protection:** Ensure original client files are never manually modified or committed to the GitHub repository.
+14. **Automated testing:** Run tests for every validation rule and analytical measure whenever changes are submitted through a pull request.
 
 ## 9. Public Market Data Collection
 
@@ -259,6 +274,7 @@ For every downloaded dataset, the team will record:
 - Missing dates and unavailable market records will be documented.
 - Comparisons will only be performed when verified market data is available for the required market, date, and arecanut type.
 - If sufficient verified data is unavailable, the corresponding comparison will be marked as unavailable, with the reason documented.
+- Original downloaded public market data will also be preserved without manual modification. Any cleaning or transformation will be performed through documented processing rules.
 
 ### 9.5 Data Validation
 Downloaded data will be checked for:
@@ -312,6 +328,10 @@ The meaning of the Accepted column in the tender report format remains unconfirm
 
 Assumption: Use only the twelve monthly ledger files provided by the client. Do not invent missing weekly tender reports or historical records.
 
+**OP-06 — Member Supply Reduction Comparison Period**
+
+The comparison period for identifying members whose supply has fallen by 50% or more requires client confirmation. No comparison period will be assumed until confirmed.
+
 ## 11. Risks and Mitigation
 
 | Risk | Possible Impact | Mitigation |
@@ -336,6 +356,9 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 4. Streamlit dashboard.
 5. Findings report of no more than six pages.
 6. Documented processing and calculation rules.
+7. Pipeline run logs for all twelve monthly files.
+8. Documented release notes and tagged source code.
+9. Dashboard access details and a project demonstration video.
 
 ### Acceptance Criteria
 
@@ -346,6 +369,12 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 - Member supply reductions can be traced to coded records.
 - No direct farmer names or mobile numbers appear in analytical outputs.
 - The dashboard and reports can be reproduced from the documented inputs.
+- The pipeline can rebuild all outputs using one documented command.
+- The pipeline produces consistent results when run twice in a clean environment.
+- Automated tests cover every validation rule and analytical measure.
+- Member supply can be analysed by coded member and branch over the reporting year.
+- Original raw client files are excluded from version control.
+- All twelve monthly files have corresponding processing and reconciliation results.
 
 ## 13. Approval and Build Boundary
 
