@@ -12,7 +12,7 @@ The following decisions are based on written responses from Shwetha Hegde, Chief
 
 | ID | Topic | Confirmed Decision | Status |
 |---|---|---|---|
-| D-01 | Data sources and scope | Use only the twelve monthly ledger files provided and public APMC prices for Shivamogga and Sagar (CEDA / Agmarknet). No additional data sources or records will be assumed. | Confirmed |
+| D-01 | Data sources and scope | Use only the twelve monthly ledger files provided and public APMC prices for Shivamogga and Sagar from Agmarknet and data.gov.in. No additional data sources or records will be assumed. | Confirmed |
 | D-02 | Saraku and Gorabalu | Include both types in APMC comparisons only when at least 10 days of prices are available in the month. Otherwise, mark as "no market data". | Confirmed |
 | D-03 | Chali classification | Treat Chali as Rashi. | Confirmed |
 | D-04 | Advance-only records | Set aside advances without a supply transaction with the reason "advance only". | Confirmed |
@@ -27,7 +27,7 @@ OP-01 — Blank Member Numbers
 
 Question:How should records with blank member numbers be handled?
 
-Assumption:Keep blank member number records in a separate quarantine list, distinct from non-member (NM) records.
+**Assumption:** Keep records with blank member numbers separate from records marked as NM (non-member). Do not treat blank member numbers as NM. Their final treatment in the analytical tables remains pending client confirmation.
 
 Status:Open / Pending Client Confirmation
 
@@ -65,6 +65,22 @@ Assumption:Work strictly with the twelve monthly ledger files provided. Do not i
 
 Status:Closed — Client confirmed no additional historical weekly tender reports are available.
 
+**OP-06 — Member Supply Reduction Comparison Period**
+
+**Question:** What comparison period should be used to identify members whose supply has fallen by 50% or more?
+
+**Assumption:** Do not finalise the member supply reduction calculation until the client confirms the comparison period.
+
+**Status:** Open / Pending Client Confirmation
+
+**OP-07 — Old Crop 8% Price Adjustment**
+
+**Question:** How should the 8% adjustment for Old crop be calculated, and in which direction should it be applied?
+
+**Assumption:** Apply the 8% adjustment only after the client confirms the calculation method and direction. Until then, do not apply this adjustment.
+
+**Status:** Open / Pending Client Confirmation
+
 
 3.Scope Restrictions
 
@@ -81,6 +97,7 @@ Status:Closed — Client confirmed no additional historical weekly tender report
 | Date | Change | Reason |
 | 24 December 2026 | Recorded confirmed client decisions D-01 to D-04 and open assumptions OP-01 to OP-05. | Written client clarification |
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
+| 27 December 2026 | Added OP-06 and OP-07 and aligned OP-01 with the design document. | Improved consistency and documented pending clarifications. |
 
 
 5.Approval Status
