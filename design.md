@@ -196,7 +196,6 @@ Connects the original input records to their final processing status and makes s
 | Quantity standardization | Convert quantities to quintals |
 | Rate conversion | Rate below ₹1,000 is treated as per kg and multiplied by 100; otherwise it is treated as per quintal |
 | Effective member rate | Calculate using the amount before any advance adjustment is deducted, divided by quantity in quintals. All rate comparisons must use this pre-advance-adjustment rate. |
-| No member rate comparison will be calculated using an amount after advance deduction.|
 | Advance-only records | Set aside any lot with an advance but no corresponding supply transaction, using the reason `advance only`. |
 | Chali | Treat Chali as Rashi. |
 | Saraku and Gorabalu | Compare APMC prices only when at least 10 days of price observations are available for the respective variety in that month. Otherwise, mark the comparison as `no market data`. |
@@ -204,6 +203,8 @@ Connects the original input records to their final processing status and makes s
 | Blank member numbers | Keep separate from NM records pending client confirmation |
 | Missing or unclear quantity, unit or rate | Keep in a separate quarantine list |
 | Variety spelling differences | Preserve original ledger names until client confirmation |
+
+No member rate comparison will be calculated using an amount after advance deduction.
 
 **Old Crop 8% Price Adjustment — Processing Steps**
 
@@ -244,7 +245,7 @@ All measures must be defined once and reused consistently.
 
 This is a proposed assumption based on the available twelve-month dataset and remains subject to client confirmation.
 
-The comparison period for identifying members whose supply has fallen by 50% or more must be confirmed by the client. Until confirmed, this measure will remain pending and will not use an assumed comparison period.
+This proposed six-month comparison period remains subject to client confirmation. Until the client confirms it, the member supply reduction measure will remain pending and will not be finalised.
 
 Tender weeks run from Thursday to Wednesday.
 
@@ -365,7 +366,17 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 
 **OP-07 — Old Crop 8% Price Adjustment**
 
-The method and direction for applying the 8% adjustment to Old crop require client confirmation. Until confirmed, this adjustment will not be applied.
+**Processing Assumption:**
+1. Use the published Old crop price wherever available.
+2. If unavailable, identify the reference price and obtain client confirmation.
+3. Calculate the adjusted price using:
+
+   Adjusted Price = Reference Price × (1 ± 0.08)
+
+4. Record the reference price, adjustment percentage, direction and calculated result.
+5. Do not apply the adjustment until the client confirms the reference-price basis and whether 8% should be added or deducted.
+
+**Status:** Pending Client Confirmation.
 
 ## 11. Risks and Mitigation
 
