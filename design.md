@@ -245,7 +245,7 @@ All measures must be defined once and reused consistently.
 
 This is a proposed assumption based on the available twelve-month dataset and remains subject to client confirmation.
 
-**Status:** Proposed assumption pending client confirmation. Until written confirmation is received, the member supply reduction measure will remain pending and will not be finalised.
+**Status:** Until written confirmation is received, the member supply reduction measure will remain pending and will not be finalised.
 
 Tender weeks run from Thursday to Wednesday.
 
