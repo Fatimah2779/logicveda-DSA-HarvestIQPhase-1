@@ -196,7 +196,7 @@ Connects the original input records to their final processing status and makes s
 | Quantity standardization | Convert quantities to quintals |
 | Rate conversion | Rate below ₹1,000 is treated as per kg and multiplied by 100; otherwise it is treated as per quintal |
 | Effective member rate | Calculate using the amount before any advance adjustment is deducted, divided by quantity in quintals. All rate comparisons must use this pre-advance-adjustment rate. |
-No member rate comparison will be calculated using an amount after advance deduction.
+| No member rate comparison will be calculated using an amount after advance deduction.|
 | Advance-only records | Set aside any lot with an advance but no corresponding supply transaction, using the reason `advance only`. |
 | Chali | Treat Chali as Rashi. |
 | Saraku and Gorabalu | Compare APMC prices only when at least 10 days of price observations are available for the respective variety in that month. Otherwise, mark the comparison as `no market data`. |
@@ -208,12 +208,16 @@ No member rate comparison will be calculated using an amount after advance deduc
 **Old Crop 8% Price Adjustment — Processing Steps**
 
 1. Check whether a published Old crop price is available.
-2. If available, use the published Old crop price.
-3. If unavailable, identify the applicable reference price for the Old crop comparison.
-4. Record the reference price, 8% adjustment, calculation direction and adjusted price.
-5. The adjustment direction and reference-price basis must be confirmed by the client before the calculation is applied.
+2. If available, use the published Old crop price as the reference.
+3. If unavailable, identify the reference price to be used and obtain client confirmation.
+4. Calculate the adjusted price using:
 
-Until confirmation is received, do not apply the 8% adjustment or finalise the affected comparison.
+   Adjusted Price = Reference Price × (1 ± 0.08)
+
+5. The client must confirm whether 8% should be added or deducted and which reference price should be used.
+6. Record the reference price, adjustment percentage, direction and calculated result for traceability.
+
+**Pending Assumption:** The calculation direction and reference-price basis are not yet confirmed. Do not apply the adjustment until written client confirmation is received.
 
 ## 7. Measures and Calculations
 
@@ -325,6 +329,10 @@ Treat Chali as Rashi.
 
 Set aside advance records without a supply transaction using the reason `advance only`.
 
+**D-05 — Rate Comparison Before Advance Adjustment**
+
+Calculate the effective member rate using the amount before any advance is deducted. All rate comparisons must use this pre-advance-adjustment rate.
+
 ### 10.2 Open Points
 
 **OP-01 — Blank Member Numbers**
@@ -349,7 +357,11 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 
 **OP-06 — Member Supply Reduction Comparison Period**
 
-The comparison period for identifying members whose supply has fallen by 50% or more requires client confirmation. No comparison period will be assumed until confirmed.
+**Proposed Assumption:** Compare each coded member's total supply during December 2025 to May 2026 with June 2026 to November 2026.
+
+**Reason:** The available dataset covers twelve months. Comparing two equal six-month periods provides a consistent basis for identifying members whose supply has fallen by 50% or more.
+
+**Status:** Proposed Assumption / Pending Client Confirmation.
 
 **OP-07 — Old Crop 8% Price Adjustment**
 
