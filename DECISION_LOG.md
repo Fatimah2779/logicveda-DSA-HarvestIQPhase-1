@@ -8,7 +8,7 @@
 
 ## 1. Confirmed Scope and Decisions
 
-The following decisions are based on written responses from Shwetha Hegde, Chief Executive, on 24 December 2026.
+D-01 to D-04 are based on written client responses received on 24 December 2026. D-05 was confirmed through the subsequent client clarification received on 27 December 2026.
 
 | ID | Topic | Confirmed Decision | Status |
 |---|---|---|---|
@@ -97,6 +97,7 @@ The following points remain open. The assumptions below are recorded for Release
 ## 4. Change History
 
 | Date | Change | Reason |
+|---|---|---|
 | 24 December 2026 | Recorded confirmed client decisions D-01 to D-04 and open assumptions OP-01 to OP-05. | Written client clarification |
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
 | 27 December 2026 | Documented the pre-advance rate comparison rule, proposed six-month supply comparison periods, and Old crop adjustment steps. | Incorporated client review feedback. |
