@@ -38,7 +38,7 @@ The project uses the following data sources:
 
 ### 2.2 Public APMC Market Data
 - **Primary source:** Government of India Agmarknet (https://agmarknet.gov.in/).
-- **Alternative access:** Variety-wise Daily Market Prices dataset available through data.gov.in.
+- **Additional access:** Variety-wise Daily Market Prices dataset available through data.gov.in.
 - Required markets: Shivamogga and Sagar.
 - Required information: Daily modal prices and arrivals for arecanut.
 - Required period: 1 December 2025 to the latest available date within the project period.
@@ -110,8 +110,13 @@ The following tables describe the proposed logical data design. They should not 
 | fact_apmc_prices | Stores public market prices and arrivals | One row per market, variety and date |
 | quarantine_rows | Stores excluded or pending records | One row per quarantined source record |
 | row_reconciliation | Tracks every source row and its final status | One row per source record |
+| dim_buyer | Stores coded buyer information without exposing personal details | One row per buyer code |
 
 ### 5.1 How the Tables Are Built
+
+**dim_buyer**
+
+Created using available buyer identifiers from the source records. Buyer information will be represented using codes, and direct personal details will not be included in analytical outputs.
 
 **dim_member**
 
