@@ -195,16 +195,25 @@ Connects the original input records to their final processing status and makes s
 | Kilogram conversion | 100 kg = 1 quintal |
 | Quantity standardization | Convert quantities to quintals |
 | Rate conversion | Rate below ₹1,000 is treated as per kg and multiplied by 100; otherwise it is treated as per quintal |
-| Effective member rate | Calculate using amount before advance adjustment divided by quantity |
-| Advance-only records | Set aside with reason `advance only` |
-| Chali | Treat as Rashi |
-| Saraku and Gorabalu | Include in APMC comparison only when at least 10 days of market prices are available in the month |
+| Effective member rate | Calculate using the amount before any advance adjustment is deducted, divided by quantity in quintals. All rate comparisons must use this pre-advance-adjustment rate. |
+No member rate comparison will be calculated using an amount after advance deduction.
+| Advance-only records | Set aside any lot with an advance but no corresponding supply transaction, using the reason `advance only`. |
+| Chali | Treat Chali as Rashi. |
+| Saraku and Gorabalu | Compare APMC prices only when at least 10 days of price observations are available for the respective variety in that month. Otherwise, mark the comparison as `no market data`. |
 | Insufficient APMC data | Mark as `no market data` |
 | Blank member numbers | Keep separate from NM records pending client confirmation |
 | Missing or unclear quantity, unit or rate | Keep in a separate quarantine list |
 | Variety spelling differences | Preserve original ledger names until client confirmation |
 
-For Old crop, use a published Old price where available. If it is unavailable, apply the 8% adjustment specified in the BRD only after confirming the calculation method and direction. Until confirmed, mark the affected comparison as pending.
+**Old Crop 8% Price Adjustment — Processing Steps**
+
+1. Check whether a published Old crop price is available.
+2. If available, use the published Old crop price.
+3. If unavailable, identify the applicable reference price for the Old crop comparison.
+4. Record the reference price, 8% adjustment, calculation direction and adjusted price.
+5. The adjustment direction and reference-price basis must be confirmed by the client before the calculation is applied.
+
+Until confirmation is received, do not apply the 8% adjustment or finalise the affected comparison.
 
 ## 7. Measures and Calculations
 
@@ -219,8 +228,17 @@ All measures must be defined once and reused consistently.
 | Tender price vs APMC | Compare the tender sale price with the APMC modal price for the same arecanut type during the same tender week. |
 | Tender margin | Tender sale rate − average effective member rate for the same type in the previous four weeks |
 | Days to pay | Payment date − supply date |
-| Member supply reduction | Identify coded members whose supply has fallen by 50% or more against the agreed comparison period |
+| Member supply reduction | Identify coded members whose total supply in the second six-month period is 50% or less than their total supply in the first six-month period. |
 | Member supply by branch | Calculate total supply by coded member and branch over the reporting year |
+
+**Proposed comparison period assumption:**
+
+- First period: December 2025 to May 2026.
+- Second period: June 2026 to November 2026.
+- Compare the total supply of each coded member across these two equal six-month periods.
+- Identify members whose second-period supply is 50% or less than their first-period supply.
+
+This is a proposed assumption based on the available twelve-month dataset and remains subject to client confirmation.
 
 The comparison period for identifying members whose supply has fallen by 50% or more must be confirmed by the client. Until confirmed, this measure will remain pending and will not use an assumed comparison period.
 
