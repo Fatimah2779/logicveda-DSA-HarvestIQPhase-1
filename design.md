@@ -185,7 +185,7 @@ Connects the original input records to their final processing status and makes s
 - Tender sales link to the variety and calendar tables.
 - APMC records link to the calendar and variety information.
 - All source transactions retain their original source-row identifiers for traceability.
-- Member supply records link to the branch table using available branch identifiers.
+- Member supply records will link to the branch table only where a reliable branch identifier is available in the source data. Missing or unclear branch identifiers will be documented and handled separately.
 
 ## 6. Data Cleaning and Business Rules
 
@@ -204,7 +204,7 @@ Connects the original input records to their final processing status and makes s
 | Missing or unclear quantity, unit or rate | Keep in a separate quarantine list |
 | Variety spelling differences | Preserve original ledger names until client confirmation |
 
-For Old crop, use a published Old price where available. Otherwise, apply the BRD's specified 8% adjustment to the modal price.
+For Old crop, use a published Old price where available. If it is unavailable, apply the 8% adjustment specified in the BRD only after confirming the calculation method and direction. Until confirmed, mark the affected comparison as pending.
 
 ## 7. Measures and Calculations
 
@@ -221,6 +221,7 @@ All measures must be defined once and reused consistently.
 | Days to pay | Payment date − supply date |
 | Member supply reduction | Identify coded members whose supply has fallen by 50% or more against the agreed comparison period |
 | Member supply by branch | Calculate total supply by coded member and branch over the reporting year |
+
 The comparison period for identifying members whose supply has fallen by 50% or more must be confirmed by the client. Until confirmed, this measure will remain pending and will not use an assumed comparison period.
 
 Tender weeks run from Thursday to Wednesday.
@@ -375,6 +376,8 @@ The comparison period for identifying members whose supply has fallen by 50% or 
 - Member supply can be analysed by coded member and branch over the reporting year.
 - Original raw client files are excluded from version control.
 - All twelve monthly files have corresponding processing and reconciliation results.
+- Raw client files must remain outside the GitHub repository and must be handled securely.
+- The project must include automated tests for the required validation rules and analytical calculations.
 
 ## 13. Approval and Build Boundary
 
