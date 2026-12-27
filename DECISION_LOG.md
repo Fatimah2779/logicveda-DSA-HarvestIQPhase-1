@@ -78,8 +78,11 @@ The following points remain open. The assumptions below are recorded for Release
 **Processing Assumption:**
 1. Use the published Old crop price wherever available.
 2. If unavailable, identify the applicable reference price.
-3. Record the reference price, adjustment percentage, calculation direction and adjusted result.
-4. Do not apply the 8% adjustment until the client confirms the reference-price basis and whether the adjustment should be added or deducted.
+3. Calculate the adjusted price using:
+
+   Adjusted Price = Reference Price × (1 ± 0.08)
+4. Record the reference price, adjustment percentage, calculation direction and adjusted result.
+5. Do not apply the 8% adjustment until the client confirms the reference-price basis and whether the adjustment should be added or deducted.
 
 **Status:** Pending Client Confirmation.
 
