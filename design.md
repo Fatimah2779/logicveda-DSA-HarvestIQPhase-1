@@ -423,8 +423,6 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 
 ## 13. Approval and Build Boundary
 
-## 13. Approval and Build Boundary
-
 **Current Status:** The first agreed data-processing slice has been approved by the client.
 
 The team is authorized to proceed only with the first approved data-processing slice. Work beyond this approved slice must remain paused until further written client approval is received.
