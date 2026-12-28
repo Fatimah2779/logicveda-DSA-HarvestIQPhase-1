@@ -241,7 +241,7 @@ All measures must be defined once and reused consistently.
 - First period: December 2025 to May 2026.
 - Second period: June 2026 to November 2026.
 - Compare the total supply of each coded member across these two equal six-month periods.
-- Identify members whose second-period supply is 50% or less than their first-period supply.
+- Identify members whose second-period supply is 50% or less of their first-period supply.
 
 **Status:** Until written confirmation is received, the member supply reduction measure will remain pending and will not be finalised.
 
