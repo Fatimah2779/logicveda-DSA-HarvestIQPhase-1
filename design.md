@@ -233,7 +233,7 @@ All measures must be defined once and reused consistently.
 | Tender price vs APMC | Compare the tender sale price with the APMC modal price for the same arecanut type during the same tender week. |
 | Tender margin | Tender sale rate − average effective member rate for the same type in the previous four weeks |
 | Days to pay | Payment date − supply date |
-| Member supply reduction | Identify coded members whose total supply in the second six-month period is 50% or less than their total supply in the first six-month period. |
+| Member supply reduction | Identify coded members whose total supply in the second six-month period is 50% or less of their total supply in the first six-month period. |
 | Member supply by branch | Calculate total supply by coded member and branch over the reporting year |
 
 **Proposed comparison period assumption:**
