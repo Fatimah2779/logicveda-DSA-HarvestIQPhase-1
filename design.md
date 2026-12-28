@@ -3,8 +3,8 @@
 **Client:** Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 **Project:** Arecanut Procurement and Tender Analytics  
 **Version:** 1.1 — Revised Draft for Client Approval  
-**Date:** 26 December 2026  
-**Status:** Awaiting Written Client Approval
+**Date:** 27 December 2026
+**Status:** First Data-Processing Slice Approved — Remaining Scope Pending
 
 ---
 
@@ -423,10 +423,16 @@ Assumption: Use only the twelve monthly ledger files provided by the client. Do 
 
 ## 13. Approval and Build Boundary
 
-**Current Status:** Submitted for client review. Written approval is pending.
+## 13. Approval and Build Boundary
 
-Only the agreed first data-processing slice may proceed. Work beyond the first slice must remain paused until written client approval is received.
+**Current Status:** The first agreed data-processing slice has been approved by the client.
 
-**Submitted Date:** 26 December 2026  
-**Client Approval:** Pending  
-**Approval Date:** Pending
+The team is authorized to proceed only with the first approved data-processing slice. Work beyond this approved slice must remain paused until further written client approval is received.
+
+**Submitted Date:** 26 December 2026
+**Client Approval:** First agreed data-processing slice approved by Shwetha Hegde.
+**Approval Date:** 27 December 2026
+
+**Pending Client Confirmations:**
+- OP-06: Member supply reduction comparison period.
+- OP-07: Old Crop 8% adjustment reference-price basis and calculation direction.
