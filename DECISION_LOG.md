@@ -94,8 +94,7 @@ The following points remain open. The assumptions below are recorded for Release
 3. Preserve original ledger values wherever a mapping has not been approved.
 4. Keep unresolved records separate from the main analytical tables.
 5. Document all assumptions and their impact on the analysis.
-6. Do not proceed beyond the first agreed data-processing slice until written client approval is received.
-
+6. Proceed only with the first client-approved data-processing slice. Do not begin work beyond this slice until further written client approval is received.
 
 ## 4. Change History
 
@@ -104,7 +103,6 @@ The following points remain open. The assumptions below are recorded for Release
 | 24 December 2026 | Recorded confirmed client decisions D-01 to D-04 and open assumptions OP-01 to OP-05. | Written client clarification |
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
 | 27 December 2026 | Documented the pre-advance rate comparison rule, proposed six-month supply comparison periods, and Old crop adjustment steps. | Incorporated client review feedback. |
-
 | 27 December 2026 | Recorded client approval for the first agreed data-processing slice. | Client approval received from Shwetha Hegde. |
 
 ## 5. Approval Status
