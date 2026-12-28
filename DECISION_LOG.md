@@ -105,12 +105,14 @@ The following points remain open. The assumptions below are recorded for Release
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
 | 27 December 2026 | Documented the pre-advance rate comparison rule, proposed six-month supply comparison periods, and Old crop adjustment steps. | Incorporated client review feedback. |
 
+| 27 December 2026 | Recorded client approval for the first agreed data-processing slice. | Client approval received from Shwetha Hegde. |
+
 ## 5. Approval Status
 
-**Current Status**: Open points documented; final client confirmation pending.
+**Current Status**: The first agreed data-processing slice has been approved by the client. OP-06 and OP-07 remain pending client confirmation. Work beyond the approved first slice is not yet authorized.
 
 **Client**: Shwetha Hegde  
 **Role**: Chief Executive, Tunga Valley Areca Growers' Cooperative Society Ltd.
 
-**Approval Date**: Pending
+**Approval Date**: 27 December 2026 (First data-processing slice)
 
