@@ -49,8 +49,9 @@ The following rules are documented for the processing workflow:
 - **Missing both `PARTY_CODE` and `MOBILE`:** 30 rows assigned non-overlapping synthetic codes `F_NEW_###` / `B_NEW_###` (`assigned_new`).
 - **Why matching by `PARTY_NAME` was avoided:** 114 of 123 unique names map to multiple `PARTY_CODE`s with different phone numbers (e.g., `F1271` and `F1050`), so name-based grouping would wrongly merge distinct people. (23 `PARTY_CODE`s also show minor name spelling variations.)
 - **Free-text check (`REMARKS`):** Only 4 non-identifying labels found across all 12 files (`advance adj`, `chali`, `fungus`, `moisture`).
-- **Standalone verification:** Searching the cleaned 12-file outputs against all raw `PARTY_NAME` and `MOBILE` values returned 0 leaked names and 0 leaked phones. *(Repository-wide PII search still pending.)*
-  
+- **Standalone verification:** Searching the cleaned 12-file outputs against all raw `PARTY_NAME` and `MOBILE` values returned 0 leaked names and 0 leaked phones.
+- **Repository-wide PII search (13 files in `main`):** Automated scan against all 123 raw `PARTY_NAME`, 419 `MOBILE`, and 10 `VILLAGE`/`ADDRESS` values found **0 phone numbers** and **0 PII column headers**. Remaining alerts were verified as non-PII false positives: the word `test` (`.gitignore`, `DATA_QUALITY_NOTE.md`, `design.md`, and `test_row` in `quarantine_rows.csv` — 19 rows alongside 48 `exact_duplicate` rows), a 4-letter substring inside `demonstration` (`design.md`, line 405), and values matching the public `MARKET` column (`DECISION_LOG.md`, `design.md`, and `clean_member_supply.csv`).
+
 ### 2.2 Quantity Standardization
 
 All quantities are standardized to quintals (Qtl).
@@ -62,7 +63,7 @@ All quantities are standardized to quintals (Qtl).
 | Qtl | 1 Qtl = 1 Qtl | 2,193 |
 | **Total** | | **3,578** |
 
-Converted values are rounded to 4 decimal places to remove binary floating-point artifacts (e.g., `1.0010000000000001` `1.001`). Note: these row counts cover all 3,578 raw rows prior to quarantining the 67 duplicate/test rows reported in Section 1.
+Converted values are rounded to 4 decimal places to remove binary floating-point artifacts (e.g., `1.0010000000000001` → `1.001`). Note: these row counts cover all 3,578 raw rows prior to quarantining the 67 duplicate/test rows reported in Section 1.
 
 ### 2.3 Rate Normalization
 
@@ -191,4 +192,3 @@ Public APMC data retrieval remains incomplete, and the related market comparison
 **Overall Status:** Revised documentation — pending verification and client review.
 
 **Client Approval:** Pending.
-
