@@ -4,7 +4,12 @@
 **Project:** Arecanut Procurement and Tender Analytics  
 **Version:** 1.1 — Revised Draft for Client Approval  
 **Date:** 27 December 2026
+
 **Status:** First Data-Processing Slice Approved — Remaining Scope Pending
+
+**Standard Quantity Unit (BRD):** Qtl (Quintal = 100 kg)
+
+**Other Units Found in Monthly Files:** Kg (`QTY / 100` → Qtl; 687 rows), Bag (`QTY * 0.65` → Qtl, since 1 Bag = 65 kg; 698 rows). Rows already in Qtl: 2,193. Total raw rows checked: 3,578. All converted values rounded to 4 decimal places.
 
 ---
 
