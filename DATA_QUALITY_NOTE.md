@@ -42,15 +42,27 @@ The following rules are documented for the processing workflow:
 - Coded identifiers must be protected through appropriate access controls because they may still be linkable to individuals.
 - Raw source files must remain restricted and must not be exposed in public repositories.
 
+**`PARTY_CODE` Audit & Handling (across all 3,578 raw rows, pre-quarantine):**
+
+- **Original `PARTY_CODE` retained:** 3,414 rows (`PARTY_CODE_SOURCE = original`).
+- **Missing `PARTY_CODE` recovered via 1-to-1 `MOBILE` mapping:** 134 rows (`recovered_by_mobile`). Verification showed zero conflicts (`PARTY_CODE`s with >1 `MOBILE`: 0; `MOBILE`s with >1 `PARTY_CODE`: 0).
+- **Missing both `PARTY_CODE` and `MOBILE`:** 30 rows assigned non-overlapping synthetic codes `F_NEW_###` / `B_NEW_###` (`assigned_new`).
+- **Why matching by `PARTY_NAME` was avoided:** 114 of 123 unique names map to multiple `PARTY_CODE`s with different phone numbers (e.g., `F1271` and `F1050`), so name-based grouping would wrongly merge distinct people. (23 `PARTY_CODE`s also show minor name spelling variations.)
+- **Free-text check (`REMARKS`):** Only 4 non-identifying labels found across all 12 files (`advance adj`, `chali`, `fungus`, `moisture`).
+- **Standalone verification:** Searching the cleaned 12-file outputs against all raw `PARTY_NAME` and `MOBILE` values returned 0 leaked names and 0 leaked phones. *(Repository-wide PII search still pending.)*
+  
 ### 2.2 Quantity Standardization
 
 All quantities are standardized to quintals (Qtl).
 
-| Original Unit | Conversion |
-|---|---|
-| Bag | 1 bag = 65 kg = 0.65 Qtl |
-| Kg | 1 kg = 0.01 Qtl |
-| Qtl | 1 Qtl = 1 Qtl |
+| Original Unit | Conversion | Raw Rows Affected (pre-quarantine) |
+|---|---|---:|
+| Bag | 1 bag = 65 kg = 0.65 Qtl | 698 |
+| Kg | 1 kg = 0.01 Qtl | 687 |
+| Qtl | 1 Qtl = 1 Qtl | 2,193 |
+| **Total** | | **3,578** |
+
+Converted values are rounded to 4 decimal places to remove binary floating-point artifacts (e.g., `1.0010000000000001` `1.001`). Note: these row counts cover all 3,578 raw rows prior to quarantining the 67 duplicate/test rows reported in Section 1.
 
 ### 2.3 Rate Normalization
 
