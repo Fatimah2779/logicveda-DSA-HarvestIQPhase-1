@@ -114,3 +114,20 @@ The following points remain open. The assumptions below are recorded for Release
 
 **Approval Date**: 27 December 2026 (First data-processing slice)
 
+
+## Decision: Non-Member Records (31 December 2026)
+
+**Client clarification:** Shwetha Hegde confirmed that non-member records must not be dropped from reports.
+
+**Final decision:**
+- Retain non-member records in the reports.
+- Display non-member records separately.
+- Do not mix non-member figures with member figures.
+- Exclude non-members from member average calculations.
+- Exclude non-member records from APMC comparisons.
+
+**Reason:** To allow the board to see both member and non-member figures separately without affecting member averages or APMC comparisons.
+
+**Status:** Approved by client.
+
+
