@@ -2,7 +2,7 @@
 
 **Client**: Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 **Project**: Arecanut Procurement and Tender Analytics  
-**Last Updated**: 27 December 2026
+**Last Updated**: 31 December 2026
 
 
 
@@ -104,6 +104,8 @@ The following points remain open. The assumptions below are recorded for Release
 | 26 December 2026 | Separated the Tender "Accepted" column and missing historical weekly tender reports into OP-04 and OP-05. | Each open point must have its own section, as requested by the client |
 | 27 December 2026 | Documented the pre-advance rate comparison rule, proposed six-month supply comparison periods, and Old crop adjustment steps. | Incorporated client review feedback. |
 | 27 December 2026 | Recorded client approval for the first agreed data-processing slice. | Client approval received from Shwetha Hegde. |
+| 31 December 2026 | Recorded the client decision to retain non-member records separately and exclude them from member averages and APMC comparisons. | Client clarification from Shwetha Hegde. |
+
 
 ## 5. Approval Status
 
