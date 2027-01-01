@@ -133,3 +133,36 @@ The following points remain open. The assumptions below are recorded for Release
 **Status:** Approved by client.
 
 
+## Proposed Release Schedule and AGM Statements
+
+**Date:** 1 January 2027
+
+**Status:** Proposed planning assumptions.
+
+### Release 1.0 Schedule
+
+The following individual delivery dates are estimated from the overall Week 4 period (11–21 January 2027):
+
+| Deliverable | Proposed Date |
+|---|---|
+| Streamlit dashboard development | 15 January 2027 |
+| Dashboard testing and validation | 18 January 2027 |
+| Data quality and row reconciliation report | 19 January 2027 |
+| Findings report (maximum 6 pages) | 20 January 2027 |
+| Final release packaging, documentation and demo video | 21 January 2027 |
+
+These dates are team planning assumptions because the detailed Week 4 task schedule is inaccessible.
+
+### AGM Member Statements — Next Release
+
+- AGM member-wise statements are excluded from Release 1.0.
+- Proposed additional effort: 7 person-days.
+- The 7 person-days include APMC data availability checks and matching, member-wise calculations, statement generation and validation.
+- Proposed start date: 22 January 2027.
+- Missing APMC averages will be displayed as "No market data available".
+- Member supply and society rates will remain visible when APMC data is unavailable.
+
+**Status:** Proposed, pending client 
+
+
+
