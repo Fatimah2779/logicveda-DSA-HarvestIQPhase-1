@@ -2,7 +2,7 @@
 
 **Client**: Tunga Valley Areca Growers' Cooperative Society Ltd., Shivamogga  
 **Project**: Arecanut Procurement and Tender Analytics  
-**Last Updated**: 31 December 2026
+**Last Updated**: 1 January 2027
 
 
 
@@ -162,7 +162,7 @@ These dates are team planning assumptions because the detailed Week 4 task sched
 - Missing APMC averages will be displayed as "No market data available".
 - Member supply and society rates will remain visible when APMC data is unavailable.
 
-**Status:** Proposed, pending client confirmation
+**Status:** Acknowledged by client; pending board consideration
 
 
 
