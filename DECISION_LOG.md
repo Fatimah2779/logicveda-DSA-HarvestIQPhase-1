@@ -162,7 +162,7 @@ These dates are team planning assumptions because the detailed Week 4 task sched
 - Missing APMC averages will be displayed as "No market data available".
 - Member supply and society rates will remain visible when APMC data is unavailable.
 
-**Status:** Proposed, pending client 
+**Status:** Proposed, pending client confirmation
 
 
 
